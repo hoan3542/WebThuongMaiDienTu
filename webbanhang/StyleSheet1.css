@@ -1,0 +1,394 @@
+﻿/* ===============================
+   RESET & BASE STYLE
+================================ */
+:root {
+    --color-primary: #63C5DA; /* Xanh Ngọc (Header, Footer) */
+    --color-primary-dark: #48A9BE; /* Xanh Ngọc Đậm (Hover) */
+    --color-accent: #FF7F50; /* Cam San Hô (Action, Giá tiền) */
+    --color-text-dark: #333;
+    --color-text-light: #666;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: #F4F7F6; /* Nền xám nhạt hiện đại */
+    color: var(--color-text-dark);
+    line-height: 1.6;
+}
+
+a {
+    transition: all var(--transition-speed);
+    text-decoration: none;
+    color: var(--color-text-dark);
+}
+
+    a:hover {
+        color: var(--color-accent);
+        text-decoration: none;
+    }
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ===============================
+   HEADER & HOTLINE
+================================ */
+.header-top {
+    background: #fff;
+    border-bottom: 1px solid #e7e7e7;
+    padding: 10px 0;
+    font-size: 15px;
+    z-index: 999;
+}
+
+    .header-top a img {
+        transition: transform var(--transition-speed);
+    }
+
+        .header-top a img:hover {
+            transform: scale(1.02);
+        }
+
+/* Hotline & Giỏ hàng đồng bộ màu Action */
+.hotline {
+    color: #FF6B6B !important; /* Đỏ cam nhẹ cho nổi bật */
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+/* ===============================
+   SEARCH BAR (Xanh Ngọc)
+================================ */
+.search-box {
+    width: 350px;
+    border: 2px solid var(--color-primary);
+    border-radius: .25rem;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(99, 197, 218, 0.3);
+    margin: 0 20px;
+    display: flex;
+}
+
+    .search-box .form-control {
+        height: 40px;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .search-box .input-group-append .btn {
+        height: 40px;
+        background-color: var(--color-primary) !important;
+        border: none !important;
+        color: #fff;
+        font-weight: bold;
+        font-size: 16px;
+        border-radius: 0 !important;
+    }
+
+        .search-box .input-group-append .btn:hover {
+            background-color: var(--color-primary-dark) !important;
+        }
+
+/* ===============================
+   NAVIGATION MENU (Navbar Xanh Ngọc)
+================================ */
+.navbar {
+    background: var(--color-primary) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+    margin-bottom: 0 !important;
+    border: none !important;
+}
+
+.navbar-nav {
+    display: flex;
+    font-size: 16px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 15px;
+}
+
+    .navbar-nav .nav-item {
+        margin-right: 35px;
+    }
+
+        .navbar-nav .nav-item:last-child {
+            margin-right: 0;
+        }
+
+    .navbar-nav .nav-link {
+        color: #fff !important;
+        font-weight: 600;
+        padding: 10px 15px;
+        border-radius: 6px;
+    }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .show > .nav-link {
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+
+/* ===============================
+   MEGA MENU (Viền trên màu Cam)
+================================ */
+.mega-menu {
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-top: 0 !important;
+    padding: 20px 0 30px 0;
+    background: #fff !important;
+    /* Viền trên màu Cam tạo điểm nhấn */
+    border-top: 3px solid var(--color-accent) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    z-index: 9999;
+    display: none;
+}
+
+    .mega-menu .col-md-2_4 {
+        flex: 0 0 20%;
+        max-width: 20%;
+        position: relative;
+        width: 100%;
+        padding: 0 15px;
+    }
+
+@media all and (min-width: 992px) {
+    .nav-item.mega-menu-item:hover .mega-menu {
+        display: block !important;
+        animation: slideDown 0.3s ease-out;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.mega-menu-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+    .mega-menu-title a {
+        color: var(--color-accent) !important; /* Tiêu đề màu Cam */
+    }
+
+.mega-menu ul li a {
+    font-size: 13px;
+    color: var(--color-text-light);
+    display: block;
+    line-height: 1.4;
+}
+
+    .mega-menu ul li a:hover {
+        color: var(--color-accent);
+        padding-left: 5px;
+    }
+
+.mega-menu .view-more {
+    font-size: 13px;
+    color: var(--color-accent);
+    font-style: italic;
+    display: inline-block;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+/* ===============================
+   PRODUCT CARD (Giá tiền màu Cam)
+================================ */
+.card {
+    background: #fff;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed), z-index var(--transition-speed);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+    .card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 20px rgba(99, 197, 218, 0.2); /* Bóng xanh ngọc nhẹ */
+        z-index:99;
+    }
+
+.product-img-container {
+    height: 220px;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-bottom: 1px solid #f9f9f9;
+}
+
+    .product-img-container img {
+        max-height: 100%;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.product-title a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+    .product-title a:hover {
+        color: var(--color-primary); /* Hover tên màu Xanh Ngọc */
+    }
+
+.price-box {
+    margin-top: auto;
+}
+
+/* Giá tiền màu Cam San Hô nổi bật */
+.text-danger {
+    color: var(--color-accent) !important;
+}
+
+/* ===============================
+   BUTTONS (Đồng bộ màu Action)
+================================ */
+/* Nút chính (Mua ngay, Thêm giỏ) -> Màu Cam */
+.btn-warning, .btn-danger, .btn-primary {
+    background-color: var(--color-accent) !important;
+    border-color: var(--color-accent) !important;
+    color: white !important;
+}
+
+    .btn-warning:hover, .btn-danger:hover, .btn-primary:hover {
+        filter: brightness(90%);
+    }
+
+.btn-outline-warning, .btn-outline-primary {
+    color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+}
+
+    .btn-outline-warning:hover, .btn-outline-primary:hover {
+        background-color: var(--color-primary) !important;
+        color: white !important;
+    }
+
+/* ===============================
+   FOOTER (Xanh Nhạt)
+================================ */
+footer {
+    background-color: #E0F7FA !important; /* Xanh ngọc rất nhạt */
+    border-top: 1px solid #B2EBF2 !important;
+    padding: 30px 0;
+    color: #006064; /* Chữ xanh đậm */
+    font-size: 14px;
+}
+
+    footer .container {
+        line-height: 1.8;
+    }
+
+    footer .text-secondary.small {
+        display: block;
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 1px dashed #80DEEA;
+        font-size: 12px;
+        color: #00838F !important;
+        font-weight: 500;
+    }
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 991.98px) {
+    .navbar-nav {
+        display: flex;
+        flex-direction: column;
+        margin: 0 !important;
+        padding: 10px 0 !important;
+        width: 100%;
+    }
+
+        .navbar-nav .nav-item {
+            margin-right: 0 !important;
+            padding: 5px 15px;
+        }
+
+        .navbar-nav .nav-link {
+            padding: 5px 0 !important;
+        }
+
+    .mega-menu-item:hover .mega-menu {
+        display: none !important;
+    }
+}
+
+/* ===============================
+   CART PAGE
+================================ */
+.table-shopping-cart th {
+    font-weight: 600;
+    color: #666;
+}
+
+.table-shopping-cart td {
+    vertical-align: middle;
+}
+
+.img-sm {
+    border-radius: 6px;
+}
+
+.btn-light {
+    background: #fff;
+    border: 1px solid #eee;
+    color: #999;
+}
+
+    .btn-light:hover {
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+    }

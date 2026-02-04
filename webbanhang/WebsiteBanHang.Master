@@ -1,0 +1,108 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="WebsiteBanHang.master.cs" Inherits="webbanhang.WebsiteBanHang" %>
+
+<%@ Register Src="~/UserControls/MegaMenu.ascx" TagPrefix="uc1" TagName="MegaMenu" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Shop Badminton</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
+
+    <!-- Custom CSS -->
+    <link href="StyleSheet1.css" rel="stylesheet" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <!-- HEADER -->
+        <div class="header-top bg-white border-bottom py-2">
+            <div class="container d-flex align-items-center justify-content-between">
+
+                <!-- LOGO -->
+                <a href="TrangChu.aspx" class="d-flex align-items-center">
+                    <img src='<%= ResolveUrl("~/imgWeb/logoNoBackGround.png") %>'
+                        alt="Shop Badminton"
+                        style="height: 50px; object-fit: contain;" />
+                </a>
+
+                <!-- HOTLINE -->
+                <div class="hotline text-danger font-weight-bold">
+                    HOTLINE: 0932 564 122
+                </div>
+                <!-- Tim Kiem -->
+                <div class="input-group search-box" style="width: 350px;">
+                    <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" placeholder="Tìm sản phẩm, thương hiệu..."></asp:TextBox>
+                    <div class="input-group-append">
+                        <asp:Button ID="btnSearch" runat="server" Text="🔍" CssClass="btn btn-warning" OnClick="btnSearch_Click" />
+                    </div>
+                </div>
+                <!-- LOGIN / CART -->
+                <div>
+                    <asp:HyperLink ID="lnkLogin" runat="server" NavigateUrl="~/Login.aspx" CssClass="mr-3">Đăng nhập</asp:HyperLink>
+                    <asp:HyperLink ID="lnkGioHang" runat="server" NavigateUrl="~/GioHang.aspx" CssClass="btn btn-outline-danger btn-sm font-weight-bold">
+                        🛒 Giỏ hàng 
+                        <asp:Label ID="lblCartCount" runat="server" Text="0" CssClass="badge badge-danger ml-1 shadow-sm" Style="font-size: 12px;"></asp:Label>
+                    </asp:HyperLink>
+                </div>
+            </div>
+        </div>
+        <!-- MENU -->
+        <nav class="navbar navbar-expand-md navbar-dark bg-warning">
+            <div class="container">
+
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainMenu">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <asp:HyperLink ID="Menu1" runat="server" CssClass="nav-link" NavigateUrl="~/TrangChu.aspx">Trang chủ</asp:HyperLink>
+                        </li>
+                        <li class="nav-item dropdown mega-menu-item position-static">
+                            <a class="nav-link dropdown-toggle" href="SanPham.aspx" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sản phẩm
+                            </a>
+                            <uc1:MegaMenu runat="server" ID="MegaMenuControl" />
+                        </li>
+
+                        <li class="nav-item">
+                            <asp:HyperLink ID="Menu3" runat="server" CssClass="nav-link" NavigateUrl="~/Sale.aspx">Sale</asp:HyperLink>
+                        </li>
+
+                        <li class="nav-item">
+                            <asp:HyperLink ID="Menu4" runat="server" CssClass="nav-link" NavigateUrl="~/LienHe.aspx">Liên hệ</asp:HyperLink>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content p-0 m-0">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="mt-5 py-3 border-top">
+            <div class="container text-center">
+                Công ty TNHH Badminton Sports<br />
+                Địa chỉ: 54 Chính Hữu, An Hải, Sơn Trà, Đà Nẵng<br />
+                Email: info@shopbadminton.com<br />
+                GĐ/Sở hữu website: Võ Trương Khải Hoàn<br />
+                <span class="text-secondary small">© 2025 Shop Badminton – All rights reserved.</span>
+            </div>
+        </footer>
+
+    </form>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

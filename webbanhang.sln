@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.36324.19
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "webbanhang", "webbanhang\webbanhang.csproj", "{BB111BEA-448D-4B6C-8005-BD584208BBA0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BB111BEA-448D-4B6C-8005-BD584208BBA0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB111BEA-448D-4B6C-8005-BD584208BBA0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB111BEA-448D-4B6C-8005-BD584208BBA0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB111BEA-448D-4B6C-8005-BD584208BBA0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {64AB2BA9-8051-40CF-ACD0-920D97F6A704}
+	EndGlobalSection
+EndGlobal
